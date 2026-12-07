@@ -82,15 +82,16 @@ h2{font-size:.72em;letter-spacing:.16em;text-transform:uppercase;color:var(--fai
   display:flex;align-items:center;gap:clamp(14px,2vw,28px);
   background:linear-gradient(90deg,rgba(15,206,246,.12),rgba(15,206,246,.02));
   border:1px solid rgba(15,206,246,.45);border-radius:12px;
-  padding:clamp(10px,1.6vh,18px) clamp(14px,1.6vw,24px);transition:.15s;cursor:pointer;
+  padding:clamp(12px,1.8vh,20px) clamp(14px,1.6vw,24px);
 }
-.cta:hover{border-color:var(--accent);background:linear-gradient(90deg,rgba(15,206,246,.2),rgba(15,206,246,.04))}
-.cta .t{font:700 1.6em/1 'Playfair Display',Georgia,serif}
-.cta .d{color:var(--muted);flex:1}
-.cta .thumbs{display:flex;flex:none}
-.cta .thumbs i{width:clamp(44px,6vh,64px);aspect-ratio:16/10;border-radius:6px;border:2px solid var(--bg);background-size:cover;background-position:center;margin-left:-14px}
-.cta .thumbs i:first-child{margin-left:0}
-.cta .go{flex:none;font-weight:600;color:#0B1A20;background:var(--accent);padding:.55em 1.1em;border-radius:6px}
+.cta .t{font:700 1.6em/1 'Playfair Display',Georgia,serif;flex:none}
+.cta ol{list-style:none;flex:1;display:flex;flex-wrap:wrap;gap:6px 8px;counter-reset:p}
+.cta li a{display:inline-block;font-size:.9em;padding:.3em .75em;border:1px solid var(--line);border-radius:999px;background:var(--card);transition:.15s}
+.cta li a::before{counter-increment:p;content:counter(p);color:var(--accent);font-weight:700;margin-right:.45em}
+.cta li a:hover{border-color:var(--accent);color:var(--accent)}
+.cta .go{flex:none;font-weight:600;color:#0B1A20;background:var(--accent);padding:.55em 1.1em;border-radius:6px;transition:.15s}
+.cta .go:hover{filter:brightness(1.1)}
+.card.flash{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 
 /* ---------- footer ---------- */
 footer{display:flex;justify-content:space-between;gap:12px;font-size:.82em;color:var(--faint);border-top:1px solid var(--line);padding-top:calc(var(--gap) * .7)}
@@ -121,6 +122,8 @@ footer a:hover{color:var(--accent)}
 .card h3{font:600 1.08em/1.25 Inter,Arial,sans-serif}
 .card .q{font-size:.86em;color:var(--text);opacity:.8;font-style:italic}
 .card .res{color:var(--muted);font-size:.88em;line-height:1.45}
+.card .role{font-size:.84em;color:var(--text)}
+.card .role b{color:var(--accent);font-weight:600}
 .card .res strong{color:var(--accent);font-weight:600}
 .card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:.25em}
 .card .stack{font-size:.75em;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -144,7 +147,6 @@ footer a:hover{color:var(--accent)}
   .btns{justify-content:flex-start}
   main{grid-template-columns:1fr}
   .cta{flex-wrap:wrap}
-  .cta .thumbs{display:none}
   .grid{grid-template-columns:1fr 1fr;grid-template-rows:none}
   .card .thumb{flex:none;aspect-ratio:16/9}
   .featured{flex-direction:column}
@@ -188,8 +190,8 @@ footer a:hover{color:var(--accent)}
       </div>
       <div class="stats">
         <div class="stat"><b>10 yrs</b><span>business experience</span></div>
-        <div class="stat"><b>208,171</b><span>people in my main project</span></div>
-        <div class="stat"><b>2×</b><span>more at-risk people found</span></div>
+        <div class="stat"><b>80%+</b><span>customer satisfaction</span></div>
+        <div class="stat"><b>5</b><span>data projects</span></div>
         <div class="stat"><b>4</b><span>languages spoken</span></div>
       </div>
     </section>
@@ -205,7 +207,7 @@ footer a:hover{color:var(--accent)}
         <div class="job">
           <span class="yr">2015–25</span>
           <div><b>Customer Service Representative</b> · <span class="co">Booking.com</span></div>
-          <p>40+ difficult cases a day, 80%+ satisfaction.</p>
+          <p>40+ difficult cases a day. Shared feedback patterns with Finance, Tech and Partner teams.</p>
         </div>
         <div class="job">
           <span class="yr">2017–18</span>
@@ -236,18 +238,17 @@ footer a:hover{color:var(--accent)}
     </section>
   </main>
 
-  <a class="cta" href="#projects">
+  <nav class="cta" aria-label="Projects">
     <span class="t">Projects</span>
-    <span class="d">5 projects · SQL, Python, Power BI, Tableau, machine learning</span>
-    <span class="thumbs" aria-hidden="true">
-      <i style="background-image:url(assets/proj-memory.png)"></i>
-      <i style="background-image:url(assets/proj-trains.png)"></i>
-      <i style="background-image:url(assets/proj-stellar.png)"></i>
-      <i style="background-image:url(assets/proj-vanguard.png)"></i>
-      <i style="background-image:url(assets/proj-ai.png)"></i>
-    </span>
-    <span class="go">View projects →</span>
-  </a>
+    <ol>
+      <li><a href="#projects" data-card="memory">Is memory loss only about age?</a></li>
+      <li><a href="#projects" data-card="trains">What disrupts Dutch trains?</a></li>
+      <li><a href="#projects" data-card="stellar">Star, galaxy or quasar?</a></li>
+      <li><a href="#projects" data-card="vanguard">Vanguard website A/B test</a></li>
+      <li><a href="#projects" data-card="ai">AI in European companies</a></li>
+    </ol>
+    <a class="go" href="#projects">View all →</a>
+  </nav>
 
   <footer>
     <span>© 2026 Lervin de la Rosa · <a href="full.html">Full version with project details</a></span>
@@ -267,7 +268,7 @@ footer a:hover{color:var(--accent)}
     </div>
 
     <div class="grid">
-      <article class="card featured">
+      <article class="card featured" id="p-memory">
         <a class="thumb" href="https://memory-loss-analysis.streamlit.app/" target="_blank" rel="noopener" style="background-image:url(assets/proj-memory.png)" aria-label="Open memory loss app"></a>
         <div class="body">
           <span class="tag">Final project · Ironhack</span>
@@ -285,7 +286,7 @@ footer a:hover{color:var(--accent)}
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="p-trains">
         <a class="thumb" href="https://lervindelarosa-gif.github.io/trains/" target="_blank" rel="noopener" style="background-image:url(assets/proj-trains.png)" aria-label="Open trains dashboard"></a>
         <div class="body">
           <span class="tag">Personal · Power BI</span>
@@ -302,7 +303,7 @@ footer a:hover{color:var(--accent)}
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="p-stellar">
         <a class="thumb" href="https://github.com/lervindelarosa-gif/Stellar-classification" target="_blank" rel="noopener" style="background-image:url(assets/proj-stellar.png)" aria-label="Open stellar classification code"></a>
         <div class="body">
           <span class="tag">Machine learning · Ironhack</span>
@@ -315,12 +316,13 @@ footer a:hover{color:var(--accent)}
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="p-vanguard">
         <a class="thumb" href="https://public.tableau.com/app/profile/juliana.therezo/viz/VanguardABTest_Dashboard/Overview" target="_blank" rel="noopener" style="background-image:url(assets/proj-vanguard.png)" aria-label="Open Vanguard dashboard"></a>
         <div class="body">
           <span class="tag">Team of 3 · A/B test</span>
           <h3>Vanguard website test</h3>
-          <p class="res">50,500 clients. Completion <strong>65.6% → 69.3%</strong>, but not proven to reach the 5% target: fix step 1 before launch.</p>
+          <p class="role"><b>My part:</b> cleaned and explored the client data (70,609 clients).</p>
+          <p class="res">Completion <strong>65.6% → 69.3%</strong>, but not proven to reach the 5% target: fix step 1 before launch.</p>
           <div class="foot">
             <span class="stack">Python · Tableau</span>
             <span class="links">
@@ -331,12 +333,13 @@ footer a:hover{color:var(--accent)}
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="p-ai">
         <a class="thumb" href="https://github.com/lervindelarosa-gif/Impact-of-Ai-on-Society" target="_blank" rel="noopener" style="background-image:url(assets/proj-ai.png)" aria-label="Open AI in Europe code"></a>
         <div class="body">
           <span class="tag">Team of 3 · Eurostat API</span>
           <h3>AI in European companies</h3>
-          <p class="res">AI use <strong>7% → 19%</strong> (2021–25); the Netherlands is 6th. The biggest barrier is skills, not money.</p>
+          <p class="role"><b>My part:</b> data collection from the Eurostat API.</p>
+          <p class="res">AI use <strong>7% → 19%</strong> (2021–25). The biggest barrier is skills, not money.</p>
           <div class="foot">
             <span class="stack">Python · API · Data cleaning</span>
             <span class="links"><a href="https://github.com/lervindelarosa-gif/Impact-of-Ai-on-Society" target="_blank" rel="noopener">Code ↗</a></span>
@@ -364,6 +367,14 @@ overlay.querySelector('[data-close]').addEventListener('click', e => {
   history.pushState('', document.title, location.pathname + location.search);
   sync();
 });
+document.querySelectorAll('[data-card]').forEach(a => a.addEventListener('click', () => {
+  const card = document.getElementById('p-' + a.dataset.card);
+  setTimeout(() => {
+    card.scrollIntoView({block:'nearest'});
+    card.classList.add('flash');
+    setTimeout(() => card.classList.remove('flash'), 1600);
+  }, 50);
+}));
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && overlay.classList.contains('open')) overlay.querySelector('[data-close]').click();
 });
