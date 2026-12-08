@@ -20,82 +20,55 @@
   --text:#EDE8E0; --muted:#A9A39A; --faint:#7D786F;
   --accent:#0FCEF6;
   --gap:clamp(10px,1.7vh,20px);
-  --fs:clamp(12px,1.8vh,16px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{
-  background:var(--bg); color:var(--text);
-  font:400 var(--fs)/1.5 Inter,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
+body{background:var(--bg);color:var(--text);font:400 14px/1.5 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden}
 a{color:inherit;text-decoration:none}
-.page{
-  height:100vh; max-width:1400px; margin:0 auto;
-  padding:clamp(14px,2.6vh,32px) clamp(18px,2.8vw,44px);
-  display:grid; grid-template-rows:auto auto auto auto; align-content:space-evenly; gap:var(--gap);
-}
-
-/* ---------- header ---------- */
-header{display:flex;align-items:center;gap:clamp(14px,1.6vw,22px);padding-bottom:var(--gap);border-bottom:1px solid var(--line)}
-.photo{width:clamp(60px,10vh,96px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:2px solid var(--accent);flex:none}
-.who{flex:1;min-width:0}
-.kicker{font-size:.78em;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h1{font:700 clamp(26px,4.6vh,42px)/1.1 'Playfair Display',Georgia,serif;margin:.1em 0 .2em}
-.bio{color:var(--muted);max-width:62ch}
-.actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
-.badge{font-size:.8em;color:var(--accent);display:flex;align-items:center;gap:6px}
-.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .btn{font-size:.82em;font-weight:600;letter-spacing:.04em;padding:.5em .95em;border:1px solid var(--line);border-radius:6px;transition:.15s;cursor:pointer;background:none;color:inherit;font-family:inherit}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#0B1A20}
 .btn.primary:hover{filter:brightness(1.1);color:#0B1A20}
 
-/* ---------- main: three columns ---------- */
-main{display:grid;grid-template-columns:1.15fr 1.1fr 1fr;gap:clamp(18px,2.4vw,40px);min-height:0}
-main>section{display:flex;flex-direction:column;gap:var(--gap);min-height:0}
-h2{font-size:.72em;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:.6em}
-.lead{font:600 1.6em/1.25 'Playfair Display',Georgia,serif;margin-bottom:.45em}
-.story p{color:var(--muted);margin-bottom:.6em}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.55em .8em}
-.stat b{display:block;font:700 1.45em/1.1 'Playfair Display',Georgia,serif;color:var(--accent)}
-.stat span{font-size:.8em;color:var(--muted)}
-.job{display:grid;grid-template-columns:5.2em 1fr;gap:2px 10px;margin-bottom:.8em}
-.job .yr{color:var(--faint);font-size:.88em;padding-top:.1em}
-.job b{font-weight:600}
-.job .co{color:var(--accent);font-weight:500}
-.job p{grid-column:2;color:var(--muted);font-size:.92em;line-height:1.45}
-.facts{display:grid;grid-template-columns:5.6em 1fr;gap:5px 10px;font-size:.92em}
-.facts dt{color:var(--faint)}
-.facts dd{color:var(--muted)}
-.facts dd b{color:var(--text);font-weight:500}
-.facts a{border-bottom:1px dotted var(--faint)}
-.facts a:hover{color:var(--accent)}
-.chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{font-size:.8em;padding:.2em .6em;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--card)}
+/* ---------- one narrow column, like a business card ---------- */
+.page{max-width:768px;min-height:100vh;margin:0 auto;padding:clamp(16px,3.5vh,40px) 32px;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3.8vh,34px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.name{display:flex;align-items:center;gap:14px}
+.photo{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1.5px solid var(--accent)}
+h1{font:700 30px/1.1 'Playfair Display',Georgia,serif;letter-spacing:-.01em}
+.meta{display:flex;gap:16px;font-size:13px;color:var(--muted);flex-wrap:wrap;justify-content:flex-end}
+.meta a{border-bottom:1px dotted var(--faint)}
+.meta a:hover{color:var(--accent);border-color:var(--accent)}
+.bio{margin-top:16px;color:var(--muted);max-width:62ch}
+.bio .open{color:var(--accent)}
+.tools{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted)}
+.tools span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:middle;opacity:.8}
 
-/* ---------- the one Projects button ---------- */
-.cta{
-  display:flex;align-items:center;gap:clamp(14px,2vw,28px);
-  background:linear-gradient(90deg,rgba(15,206,246,.12),rgba(15,206,246,.02));
-  border:1px solid rgba(15,206,246,.45);border-radius:12px;
-  padding:clamp(12px,1.8vh,20px) clamp(14px,1.6vw,24px);
-}
-.cta .t{font:700 1.6em/1 'Playfair Display',Georgia,serif;flex:none}
-.cta ol{list-style:none;flex:1;display:flex;flex-wrap:wrap;gap:6px 8px;counter-reset:p}
-.cta li a{display:inline-block;font-size:.9em;padding:.3em .75em;border:1px solid var(--line);border-radius:999px;background:var(--card);transition:.15s}
-.cta li a::before{counter-increment:p;content:counter(p);color:var(--accent);font-weight:700;margin-right:.45em}
-.cta li a:hover{border-color:var(--accent);color:var(--accent)}
-.cta .go{flex:none;font-weight:600;color:#0B1A20;background:var(--accent);padding:.55em 1.1em;border-radius:6px;transition:.15s}
-.cta .go:hover{filter:brightness(1.1)}
-.card.flash{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+h2{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between}
+h2 a{letter-spacing:.08em;text-transform:none;font-weight:500}
+h2 a:hover{color:var(--accent)}
 
-/* ---------- footer ---------- */
-footer{display:flex;justify-content:space-between;gap:12px;font-size:.82em;color:var(--faint);border-top:1px solid var(--line);padding-top:calc(var(--gap) * .7)}
+.xp{display:grid;grid-template-columns:84px 1fr;gap:2px 16px;margin-bottom:12px}
+.xp:last-child{margin-bottom:0}
+.xp .yr{font-size:12px;color:var(--faint);padding-top:2px}
+.xp .role{font-weight:500}
+.xp .role span{color:var(--muted);font-weight:400}
+.xp p{grid-column:2;font-size:13px;color:var(--muted)}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.proj{display:block;margin-bottom:12px}
+.proj:last-child{margin-bottom:0}
+.proj b{font-weight:500;transition:color .15s}
+.proj b::after{content:" →";color:var(--faint);transition:.15s}
+.proj p{font-size:13px;color:var(--muted);line-height:1.4}
+.proj:hover b,.proj:hover b::after{color:var(--accent)}
+
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;font-size:12.5px;color:var(--muted)}
+footer .links{display:flex;gap:16px}
 footer a:hover{color:var(--accent)}
+footer .cert::before{content:"✓ ";color:var(--accent)}
 
 /* ---------- projects overlay ---------- */
 .overlay{
@@ -138,123 +111,91 @@ footer a:hover{color:var(--accent)}
 .big span{font:700 2.6em/1 'Playfair Display',Georgia,serif;color:var(--accent)}
 .big small{color:var(--muted);font-size:.86em;line-height:1.35}
 
-/* Small or short screens (phones, tablets): normal scrolling */
+/* Phones and small screens: normal scrolling */
 @media (max-width:1000px), (max-height:620px){
-  .page,.overlay .inner{height:auto}
+  .overlay .inner{height:auto}
   .overlay{overflow-y:auto}
-  header{flex-wrap:wrap}
-  .actions{align-items:flex-start;width:100%}
-  .btns{justify-content:flex-start}
-  main{grid-template-columns:1fr}
-  .cta{flex-wrap:wrap}
   .grid{grid-template-columns:1fr 1fr;grid-template-rows:none}
   .card .thumb{flex:none;aspect-ratio:16/9}
   .featured{flex-direction:column}
   .featured .thumb{border-right:0;border-bottom:1px solid var(--line)}
-  footer{flex-direction:column}
 }
-@media (max-width:600px){
+@media (max-width:640px){
+  .page{padding:28px 20px;gap:28px}
+  .top{flex-direction:column;align-items:flex-start}
+  .meta{justify-content:flex-start}
+  .cols{grid-template-columns:1fr;gap:28px}
+  .xp{grid-template-columns:64px 1fr}
   .grid{grid-template-columns:1fr}
   .featured{grid-column:auto}
 }
 </style>
 </head>
 <body>
-<div class="page">
+<main class="page">
 
-  <header>
-    <img class="photo" src="assets/lervin-800.jpg?v=3" alt="Lervin de la Rosa">
-    <div class="who">
-      <div class="kicker">Junior Data Analyst · The Hague</div>
-      <h1>Lervin de la Rosa</h1>
-      <p class="bio">10 years at Booking.com taught me what customers need. Now I find it in the data with SQL, Python, Tableau and Power BI.</p>
+  <section>
+    <div class="top">
+      <div class="name">
+        <img class="photo" src="assets/lervin-800.jpg?v=3" alt="Lervin de la Rosa">
+        <h1>Lervin de la Rosa</h1>
+      </div>
+      <nav class="meta">
+        <span>The Hague</span>
+        <a href="assets/Lervin-de-la-Rosa-CV.pdf">↓ CV</a>
+        <a href="mailto:lervin.de.la.rosa@hotmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/lervindelarosa" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/lervindelarosa-gif" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
     </div>
-    <div class="actions">
-      <div class="badge">Open to work in the Netherlands</div>
-      <div class="btns">
-        <a class="btn primary" href="#projects">Projects</a>
-        <a class="btn" href="assets/Lervin-de-la-Rosa-CV.pdf">↓ CV</a>
-        <a class="btn" href="mailto:lervin.de.la.rosa@hotmail.com">Email</a>
-        <a class="btn" href="https://www.linkedin.com/in/lervindelarosa" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/lervindelarosa-gif" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
+    <p class="bio">Junior Data Analyst, <span class="open">open to work in the Netherlands</span>. 10 years at Booking.com taught me what customers need. Now I find it in the data.</p>
+    <div class="tools">
+      <span>SQL</span><span>Python</span><span>Power BI</span><span>Tableau</span>
+      <span>Excel</span><span>pandas</span><span>Statistics</span><span>A/B testing</span>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <section class="story">
-      <div>
-        <h2>About</h2>
-        <p class="lead">From customers to data</p>
-        <p>New to data, not to business. I explain numbers clearly to people who are not technical.</p>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>10 yrs</b><span>business experience</span></div>
-        <div class="stat"><b>80%+</b><span>customer satisfaction</span></div>
-        <div class="stat"><b>5</b><span>data projects</span></div>
-        <div class="stat"><b>4</b><span>languages spoken</span></div>
-      </div>
-    </section>
+  <section>
+    <h2>Experience</h2>
+    <div class="xp">
+      <span class="yr">2025–2026</span>
+      <div class="role">Customer Solution Specialist <span>· Sendcloud</span></div>
+      <p>My reports for engineering cut repeat tickets by 20%.</p>
+    </div>
+    <div class="xp">
+      <span class="yr">2015–2025</span>
+      <div class="role">Customer Service Representative <span>· Booking.com</span></div>
+      <p>40+ difficult cases a day at 80%+ satisfaction; shared feedback patterns with other teams.</p>
+    </div>
+    <div class="xp">
+      <span class="yr">2017–2018</span>
+      <div class="role">Product Operations Coordinator <span>· Booking.com</span></div>
+      <p>Ranked feature requests by user impact.</p>
+    </div>
+  </section>
 
+  <div class="cols">
     <section>
-      <div>
-        <h2>Experience</h2>
-        <div class="job">
-          <span class="yr">2025–26</span>
-          <div><b>Customer Solution Specialist</b> · <span class="co">Sendcloud</span></div>
-          <p>My reports for engineering cut repeat tickets by 20%.</p>
-        </div>
-        <div class="job">
-          <span class="yr">2015–25</span>
-          <div><b>Customer Service Representative</b> · <span class="co">Booking.com</span></div>
-          <p>40+ difficult cases a day. Shared feedback patterns with Finance, Tech and Partner teams.</p>
-        </div>
-        <div class="job">
-          <span class="yr">2017–18</span>
-          <div><b>Product Operations Coordinator</b> · <span class="co">Booking.com</span></div>
-          <p>Ranked feature requests by user impact.</p>
-        </div>
-      </div>
+      <h2>Projects <a href="#projects">all →</a></h2>
+      <a class="proj" href="#projects" data-card="memory"><b>Is memory loss only about age?</b><p>No. My model reaches 2× more people with memory loss for the same budget.</p></a>
+      <a class="proj" href="#projects" data-card="trains"><b>What disrupts Dutch trains?</b><p>Power BI: 12% more disruptions, but total delay time almost doubled.</p></a>
+      <a class="proj" href="#projects" data-card="stellar"><b>Star, galaxy or quasar?</b><p>A machine learning model, 98% accurate on 100,000 sky objects.</p></a>
     </section>
-
     <section>
-      <div>
-        <h2>Education &amp; languages</h2>
-        <dl class="facts">
-          <dt>2026</dt><dd><b>Data Analytics Bootcamp</b>, Ironhack · <a href="https://www.credential.net/8abb7b6d-2509-4b7f-b6e1-7165c52d701d" target="_blank" rel="noopener">certificate ↗</a></dd>
-          <dt>Bachelor's</dt><dd><b>International Communication</b>, Inholland</dd>
-          <dt>Languages</dt><dd>Spanish, English, Papiamento, Dutch (intermediate)</dd>
-        </dl>
-      </div>
-      <div>
-        <h2>Skills</h2>
-        <div class="chips">
-          <span class="chip">SQL</span><span class="chip">Python</span><span class="chip">pandas</span>
-          <span class="chip">Tableau</span><span class="chip">Power BI</span><span class="chip">Excel</span>
-          <span class="chip">A/B testing</span><span class="chip">Statistics</span><span class="chip">Machine learning</span>
-          <span class="chip">Git</span>
-        </div>
-      </div>
+      <h2>Team projects</h2>
+      <a class="proj" href="#projects" data-card="vanguard"><b>Vanguard website A/B test</b><p>My part: cleaning and exploring the client data. Advice: fix step 1 before launch.</p></a>
+      <a class="proj" href="#projects" data-card="ai"><b>AI in European companies</b><p>My part: data collection from the Eurostat API. AI use rose from 7% to 19%.</p></a>
     </section>
-  </main>
-
-  <nav class="cta" aria-label="Projects">
-    <span class="t">Projects</span>
-    <ol>
-      <li><a href="#projects" data-card="memory">Is memory loss only about age?</a></li>
-      <li><a href="#projects" data-card="trains">What disrupts Dutch trains?</a></li>
-      <li><a href="#projects" data-card="stellar">Star, galaxy or quasar?</a></li>
-      <li><a href="#projects" data-card="vanguard">Vanguard website A/B test</a></li>
-      <li><a href="#projects" data-card="ai">AI in European companies</a></li>
-    </ol>
-    <a class="go" href="#projects">View all →</a>
-  </nav>
+  </div>
 
   <footer>
-    <span>© 2026 Lervin de la Rosa · <a href="full.html">Full version with project details</a></span>
-    <a href="mailto:lervin.de.la.rosa@hotmail.com">lervin.de.la.rosa@hotmail.com</a>
+    <a class="cert" href="https://www.credential.net/8abb7b6d-2509-4b7f-b6e1-7165c52d701d" target="_blank" rel="noopener">Ironhack Data Analytics · 2026</a>
+    <span class="links">
+      <a href="mailto:lervin.de.la.rosa@hotmail.com">lervin.de.la.rosa@hotmail.com</a>
+      <a href="full.html">Full version</a>
+    </span>
   </footer>
-</div>
+</main>
 
 <!-- ================= PROJECTS (opens over the page) ================= -->
 <div class="overlay" id="projects" role="dialog" aria-modal="true" aria-label="Projects">
